@@ -372,6 +372,22 @@ main {
   letter-spacing: 0.08em;
   color: var(--muted);
 }
+/* Bracket each reference so adjacent ones read [4][5][6], not 456. */
+.prose [data-footnote-ref]::before {
+  content: '[';
+}
+.prose [data-footnote-ref]::after {
+  content: ']';
+}
+/* Superscript references must not push their line taller than the others. */
+.prose sup {
+  line-height: 0;
+}
+/* --font-sans falls through to a color-emoji font for the ↩ back-link;
+   --font-mono has a plain text glyph for it. */
+.prose [data-footnote-backref] {
+  font-family: var(--font-mono);
+}
 
 /* ===========================================================================
    Code (Shiki dual theme)
